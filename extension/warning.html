@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEHPOINT · Link Check</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-warning">
+    <main class="container stack">
+      <header class="row">
+        <div class="brand-row">
+          <img class="brand-icon" src="icons/icon-48.png" alt="CEHPOINT logo" />
+          <div>
+            <p class="brand-title">CEHPOINT</p>
+            <p class="brand-sub">Pre-Navigation Link Check</p>
+          </div>
+        </div>
+        <button id="settings-btn" type="button" class="btn-secondary btn-sm">Settings</button>
+      </header>
+
+      <!-- Missing / expired / malformed record error state -->
+      <section id="error-card" class="card card-caution hidden" role="alert">
+        <span class="badge badge-caution">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>RECORD UNAVAILABLE</span>
+        </span>
+        <h1 class="hero-title" id="error-title">Warning Record Not Found</h1>
+        <p class="muted" id="error-message"></p>
+        <div class="actions" style="margin-top: 14px">
+          <button id="error-back-btn" type="button" class="btn-primary">Go Back</button>
+        </div>
+      </section>
+
+      <!-- Main verdict interstitial -->
+      <section id="verdict-card" class="card stack hidden" aria-live="polite">
+        <div>
+          <span id="status-badge" class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="status-badge-text"></span>
+          </span>
+          <h1 id="verdict-title" class="hero-title"></h1>
+          <p id="verdict-subtitle" class="muted" style="margin: 0"></p>
+        </div>
+
+        <div>
+          <p class="section-label">Original Destination URL</p>
+          <div id="destination-url" class="url-box"></div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <p class="section-label">Verdict</p>
+            <p id="meta-verdict" class="meta-value"></p>
+          </div>
+          <div class="meta-item">
+            <p class="section-label">Decision Source</p>
+            <p id="meta-source" class="meta-value"></p>
+          </div>
+          <div class="meta-item">
+            <p class="section-label">Domain</p>
+            <p id="meta-domain" class="meta-value"></p>
+          </div>
+          <div class="meta-item">
+            <p class="section-label">Reputation / ML Status</p>
+            <p id="meta-status" class="meta-value"></p>
+          </div>
+        </div>
+
+        <div id="experimental-banner" class="notice notice-amber hidden" role="note"></div>
+
+        <div id="summary-notice" class="notice">
+          <p class="section-label">Explanation Summary</p>
+          <p id="explanation-summary" style="margin: 0"></p>
+        </div>
+
+        <div id="disclaimer-notice" class="notice">
+          <p class="section-label">Safety Disclaimer</p>
+          <p id="safety-disclaimer" style="margin: 0"></p>
+        </div>
+
+        <div>
+          <p class="section-label">Genuine Backend Evidence</p>
+          <ul id="evidence-list" class="evidence-list"></ul>
+          <p id="evidence-empty" class="muted small hidden" style="margin: 4px 0 0"></p>
+        </div>
+
+        <div id="action-error" class="notice notice-danger hidden" role="alert"></div>
+
+        <div class="actions">
+          <button id="back-btn" type="button" class="btn-primary">Go Back</button>
+          <button id="retry-btn" type="button" class="btn-secondary hidden">Retry Scan</button>
+          <button id="proceed-btn" type="button" class="btn-danger-outline hidden"></button>
+        </div>
+        <p id="bypass-note" class="muted small hidden" style="margin: 0"></p>
+      </section>
+
+      <!-- Public feedback section (never exposes admin API key or admin routes) -->
+      <section id="feedback-card" class="card stack-sm hidden">
+        <div class="row">
+          <div>
+            <h2 id="feedback-title" style="margin: 0; font-size: 14px; color: #e8edf3">
+              Submit Verdict Feedback
+            </h2>
+            <p id="feedback-helper" class="muted small" style="margin: 3px 0 0"></p>
+          </div>
+        </div>
+
+        <form id="feedback-form" class="stack-sm" style="margin-top: 6px">
+          <div>
+            <label for="feedback-reason" class="field-label">Reason</label>
+            <select id="feedback-reason" required></select>
+          </div>
+          <div>
+            <label for="feedback-description" class="field-label">
+              Additional Context (optional)
+            </label>
+            <textarea
+              id="feedback-description"
+              maxlength="1000"
+              placeholder="Share context for review. Submitting feedback never auto-allowlists a URL."
+            ></textarea>
+          </div>
+          <div id="feedback-status" class="notice hidden" role="status"></div>
+          <div class="actions">
+            <button id="feedback-submit-btn" type="submit" class="btn-secondary">
+              Submit Feedback
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <p class="footer-note">
+        CEHPOINT Phishing Link Checker · Uses public API endpoints only · No admin credentials stored
+      </p>
+    </main>
+
+    <script type="module" src="warning.js"></script>
+  </body>
+</html>

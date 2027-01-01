@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_name": "exp_b_no_https_17",
+  "trained_at": "2026-12-30T16:05:41+00:00",
+  "model_type": "RandomForestClassifier",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "at_symbol_count",
+    "digit_count",
+    "subdomain_count",
+    "has_ip_address",
+    "suspicious_keyword_count",
+    "url_entropy",
+    "has_punycode",
+    "suspicious_tld",
+    "query_parameter_count",
+    "special_character_count",
+    "brand_impersonation_indicator"
+  ],
+  "feature_count": 17,
+  "dropped_features": [
+    "has_https"
+  ],
+  "class_labels": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "environment": {
+    "python_version": "3.13.17",
+    "scikit_learn_version": "1.10.0",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.6.0",
+    "joblib_version": "1.6.0"
+  },
+  "is_synthetic": false,
+  "production_ready": false,
+  "warning": "Benchmark experiment only; do not claim real-world performance or production readiness without external out-of-distribution validation.",
+  "leakage_check": {
+    "checked": true,
+    "domain_overlap": 0,
+    "leakage_free_verified": true
+  },
+  "class_imbalance": {
+    "train": {
+      "legitimate_0": 107879,
+      "phishing_1": 80036,
+      "total": 187915,
+      "phishing_rate": 0.4259
+    },
+    "test": {
+      "legitimate_0": 26970,
+      "phishing_1": 20009,
+      "total": 46979,
+      "phishing_rate": 0.4259
+    },
+    "overall": {
+      "legitimate_0": 134849,
+      "phishing_1": 100045,
+      "total": 234894,
+      "phishing_rate": 0.4259,
+      "majority_to_minority_ratio": 1.3479,
+      "severity": "mild"
+    },
+    "explanation": "Overall distribution is 134849 legitimate (0) vs 100045 phishing (1) (ratio 1.3479:1, severity='mild', majority=legitimate (0)). Under class imbalance, raw accuracy can look high even when a model misses minority-class URLs (as shown by the most-frequent DummyClassifier baseline). Phishing detection therefore prioritizes held-out phishing precision (limiting false alarms on safe sites), recall (catching actual phishing URLs), F1-score (harmonic mean), and PR-AUC. Passing class_weight='balanced' up-weights the minority class during training without fabricating or duplicating test rows."
+  },
+  "target_evaluation": {
+    "target_metric": "f1",
+    "target_threshold": 0.92,
+    "observed_test_f1": 0.9223178668906151,
+    "meets_target_f1": true,
+    "status": "met"
+  },
+  "metrics": {
+    "model": "random_forest",
+    "accuracy": 0.9369931245875817,
+    "precision": 0.9710969881182647,
+    "recall": 0.8782048078364736,
+    "f1": 0.9223178668906151,
+    "macro_f1": 0.934661278845816,
+    "false_positive_rate": 0.01939191694475343,
+    "false_negative_rate": 0.12179519216352641,
+    "roc_auc": 0.9612734113920148,
+    "pr_auc": 0.9661217419610542,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          26447,
+          523
+        ],
+        [
+          2437,
+          17572
+        ]
+      ],
+      "tn": 26447,
+      "fp": 523,
+      "fn": 2437,
+      "tp": 17572
+    },
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.9156280293588146,
+        "recall": 0.9806080830552466,
+        "f1-score": 0.9470046908010169,
+        "support": 26970.0
+      },
+      "phishing": {
+        "precision": 0.9710969881182647,
+        "recall": 0.8782048078364736,
+        "f1-score": 0.9223178668906151,
+        "support": 20009.0
+      },
+      "accuracy": 0.9369931245875817,
+      "macro avg": {
+        "precision": 0.9433625087385397,
+        "recall": 0.9294064454458602,
+        "f1-score": 0.934661278845816,
+        "support": 46979.0
+      },
+      "weighted avg": {
+        "precision": 0.939253019158892,
+        "recall": 0.9369931245875817,
+        "f1-score": 0.9364902341369067,
+        "support": 46979.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n  legitimate       0.92      0.98      0.95     26970\n    phishing       0.97      0.88      0.92     20009\n\n    accuracy                           0.94     46979\n   macro avg       0.94      0.93      0.93     46979\nweighted avg       0.94      0.94      0.94     46979\n"
+  },
+  "baselines": {
+    "dummy_most_frequent": {
+      "model": "dummy_most_frequent",
+      "accuracy": 0.5740862938759872,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "macro_f1": 0.36471081420979323,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 1.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.42591370612401286,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            26970,
+            0
+          ],
+          [
+            20009,
+            0
+          ]
+        ],
+        "tn": 26970,
+        "fp": 0,
+        "fn": 20009,
+        "tp": 0
+      },
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.5740862938759872,
+          "recall": 1.0,
+          "f1-score": 0.7294216284195865,
+          "support": 26970.0
+        },
+        "phishing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 20009.0
+        },
+        "accuracy": 0.5740862938759872,
+        "macro avg": {
+          "precision": 0.2870431469379936,
+          "recall": 0.5,
+          "f1-score": 0.36471081420979323,
+          "support": 46979.0
+        },
+        "weighted avg": {
+          "precision": 0.3295750728162663,
+          "recall": 0.5740862938759872,
+          "f1-score": 0.4187509593323878,
+          "support": 46979.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  legitimate       0.57      1.00      0.73     26970\n    phishing       0.00      0.00      0.00     20009\n\n    accuracy                           0.57     46979\n   macro avg       0.29      0.50      0.36     46979\nweighted avg       0.33      0.57      0.42     46979\n"
+    },
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "accuracy": 0.8505502458545308,
+      "precision": 0.9321842140290164,
+      "recall": 0.7000349842570843,
+      "f1": 0.7996003996003996,
+      "macro_f1": 0.8402224457822443,
+      "false_positive_rate": 0.03778272154245458,
+      "false_negative_rate": 0.2999650157429157,
+      "roc_auc": 0.9315878386798613,
+      "pr_auc": 0.9290814405950856,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            25951,
+            1019
+          ],
+          [
+            6002,
+            14007
+          ]
+        ],
+        "tn": 25951,
+        "fp": 1019,
+        "fn": 6002,
+        "tp": 14007
+      },
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.8121616123681658,
+          "recall": 0.9622172784575455,
+          "f1-score": 0.8808444919640888,
+          "support": 26970.0
+        },
+        "phishing": {
+          "precision": 0.9321842140290164,
+          "recall": 0.7000349842570843,
+          "f1-score": 0.7996003996003996,
+          "support": 20009.0
+        },
+        "accuracy": 0.8505502458545308,
+        "macro avg": {
+          "precision": 0.8721729131985911,
+          "recall": 0.8311261313573148,
+          "f1-score": 0.8402224457822443,
+          "support": 46979.0
+        },
+        "weighted avg": {
+          "precision": 0.8632808834601847,
+          "recall": 0.8505502458545308,
+          "f1-score": 0.8462415194847884,
+          "support": 46979.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n  legitimate       0.81      0.96      0.88     26970\n    phishing       0.93      0.70      0.80     20009\n\n    accuracy                           0.85     46979\n   macro avg       0.87      0.83      0.84     46979\nweighted avg       0.86      0.85      0.85     46979\n"
+    }
+  },
+  "baseline_comparison": {
+    "f1_gain_over_dummy": 0.9223178668906151,
+    "f1_gain_over_logistic_regression": 0.12271746729021549,
+    "recall_gain_over_dummy": 0.8782048078364736,
+    "recall_gain_over_logistic_regression": 0.17816982357938926
+  },
+  "feature_importances": [
+    {
+      "feature": "url_length",
+      "importance": 0.26561164344503757
+    },
+    {
+      "feature": "hostname_length",
+      "importance": 0.21332419820412415
+    },
+    {
+      "feature": "digit_count",
+      "importance": 0.14261567910099024
+    },
+    {
+      "feature": "url_entropy",
+      "importance": 0.10693246562946097
+    },
+    {
+      "feature": "subdomain_count",
+      "importance": 0.07264222203282902
+    },
+    {
+      "feature": "suspicious_tld",
+      "importance": 0.053531684795758525
+    },
+    {
+      "feature": "path_length",
+      "importance": 0.04884644017008742
+    },
+    {
+      "feature": "special_character_count",
+      "importance": 0.040693095309763574
+    },
+    {
+      "feature": "dot_count",
+      "importance": 0.026848700043880857
+    },
+    {
+      "feature": "hyphen_count",
+      "importance": 0.022551360745167566
+    },
+    {
+      "feature": "brand_impersonation_indicator",
+      "importance": 0.0029530114408570485
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "importance": 0.002465022111275635
+    },
+    {
+      "feature": "query_parameter_count",
+      "importance": 0.0005921080547773194
+    },
+    {
+      "feature": "query_length",
+      "importance": 0.000222652334526743
+    },
+    {
+      "feature": "at_symbol_count",
+      "importance": 9.063508224050252e-05
+    },
+    {
+      "feature": "has_ip_address",
+      "importance": 4.75938639155298e-05
+    },
+    {
+      "feature": "has_punycode",
+      "importance": 3.1487635307137605e-05
+    }
+  ],
+  "dataset_summary": {
+    "sources": [
+      {
+        "path": "datasets\\raw\\PhiUSIIL_Phishing_URL_Dataset.csv",
+        "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+        "source_name": "uci_phiusiil",
+        "collected_at": "2026-12-29T00:00:00+00:00",
+        "input_format": "labeled_csv",
+        "default_label": null,
+        "invert_labels": true,
+        "is_synthetic_flag": false,
+        "loaded_rows": 235795,
+        "loader_stats": {
+          "raw_rows": 235795,
+          "dropped_empty": 0,
+          "dropped_invalid": 0
+        }
+      }
+    ],
+    "retained_rows_by_source": {
+      "uci_phiusiil": 234894
+    },
+    "collection_timestamps": [
+      "2026-12-29T00:00:00+00:00"
+    ],
+    "split": {
+      "strategy": "StratifiedGroupKFold(n_splits=5, fold=0)",
+      "requested_test_size": 0.2,
+      "actual_test_fraction": 0.2,
+      "random_state": 42,
+      "group_column": "group_domain",
+      "train_test_domain_overlap": 0,
+      "leakage_free_verified": true
+    },
+    "preparation_stats": {
+      "input_records": 235795,
+      "dropped_empty": 0,
+      "dropped_invalid": 0,
+      "dropped_unsupported_scheme": 0,
+      "dropped_duplicate": 899,
+      "dropped_conflicting_label": 2,
+      "scheme_synthesized_rows": 0
+    }
+  },
+  "model_artifact": {
+    "path": "models\\experiments\\exp_b_no_https_17\\random_forest.joblib",
+    "sha256": "444806fb6546a227038235063d3f88d1dfe5b8838bda9102418332959ac51e44",
+    "size_bytes": 366878089
+  }
+}

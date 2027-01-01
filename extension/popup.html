@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEHPOINT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-popup">
+    <main class="stack-sm">
+      <header class="row">
+        <div class="brand-row">
+          <img class="brand-icon brand-icon-sm" src="icons/icon-48.png" alt="CEHPOINT logo" />
+          <div>
+            <p class="brand-title" style="font-size: 13px">CEHPOINT</p>
+            <p class="brand-sub" style="font-size: 9px">Link Checker</p>
+          </div>
+        </div>
+        <span id="protection-badge" class="badge badge-caution">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="protection-text">Checking…</span>
+        </span>
+      </header>
+
+      <section class="card card-compact stack-sm">
+        <div class="row">
+          <span class="section-label" style="margin: 0">Backend Connection</span>
+          <span id="health-status" class="mono small muted">Checking…</span>
+        </div>
+        <div>
+          <p class="section-label" style="margin-bottom: 3px">Backend URL</p>
+          <p id="backend-url" class="mono small" style="margin: 0; color: #e8edf3; word-break: break-all">
+            —
+          </p>
+        </div>
+        <div class="row">
+          <span class="small muted">Model status</span>
+          <span id="model-status" class="mono small">—</span>
+        </div>
+        <p id="health-detail" class="notice small hidden" style="margin: 0"></p>
+      </section>
+
+      <section class="notice small">
+        Protection depends on the configured backend API and its active model/reputation state.
+        Low Risk is never guaranteed safe, and browser-internal or address-bar navigations are not
+        intercepted.
+      </section>
+
+      <section class="card card-compact stack-sm">
+        <p class="section-label" style="margin: 0">Recent Session Alerts</p>
+        <div id="recent-list" class="stack-sm"></div>
+        <p id="recent-empty" class="small muted" style="margin: 0"></p>
+      </section>
+
+      <div class="row">
+        <button id="refresh-btn" type="button" class="btn-secondary btn-sm" style="flex: 1">
+          Refresh Status
+        </button>
+        <button id="options-btn" type="button" class="btn-primary btn-sm" style="flex: 1">
+          Settings
+        </button>
+      </div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

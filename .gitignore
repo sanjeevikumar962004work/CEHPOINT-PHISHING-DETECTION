@@ -1,0 +1,71 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode & cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Datasets (raw and processed — too large for GitHub)
+datasets/
+
+# Trained ML model binary artifacts (preserve model_metadata.json files)
+*.joblib
+!models/**/model_metadata.json
+
+# Node.js dependencies & frontend build caches
+node_modules/
+.vite/
+.npm/
+
+# Testing, linting & tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.ipynb_checkpoints/
+
+# Build & packaging artifacts
+build/
+dist/
+frontend/dist/
+*.egg-info/
+*.egg
+
+# Local SQLite databases and WAL/SHM/journal sidecar files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

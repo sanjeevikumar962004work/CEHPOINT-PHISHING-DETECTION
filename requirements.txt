@@ -1,0 +1,20 @@
+# Web API & Server
+fastapi==0.170.2
+uvicorn==0.58.0
+pydantic==2.14.4
+
+# Data & Machine Learning
+numpy==2.6.0
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+
+# URL & Domain Inspection
+requests==2.34.2
+tldextract==5.4.0
+python-whois==0.9.6
+
+# Testing & HTTP Client
+httpx==0.29.0
+pytest==9.2.0

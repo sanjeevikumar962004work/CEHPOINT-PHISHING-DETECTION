@@ -1,0 +1,71 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      CEHPOINT_REQUIRE_ADMIN_AUTH: "true"
+      CEHPOINT_ADMIN_API_KEY: "${CEHPOINT_ADMIN_API_KEY:?Set a strong CEHPOINT_ADMIN_API_KEY in .env before starting}"
+      CEHPOINT_TRUSTED_PROXIES: "${CEHPOINT_TRUSTED_PROXIES:-172.28.0.0/24}"
+      CEHPOINT_DB_PATH: "${CEHPOINT_DB_PATH:-/app/data/phishing_detection.db}"
+      CEHPOINT_MODEL_DIR: "${CEHPOINT_MODEL_DIR:-/app/models}"
+      CEHPOINT_EXPERIMENTS_DIR: "${CEHPOINT_EXPERIMENTS_DIR:-/app/models/experiments}"
+      CEHPOINT_REQUIRE_PRODUCTION_MODEL: "${CEHPOINT_REQUIRE_PRODUCTION_MODEL:-true}"
+      CEHPOINT_HIGH_RISK_THRESHOLD: "${CEHPOINT_HIGH_RISK_THRESHOLD:-0.80}"
+      CEHPOINT_LOW_RISK_THRESHOLD: "${CEHPOINT_LOW_RISK_THRESHOLD:-0.35}"
+      CEHPOINT_REPUTATION_TIMEOUT_SECONDS: "${CEHPOINT_REPUTATION_TIMEOUT_SECONDS:-1.5}"
+      CEHPOINT_REPUTATION_FEED_PATH: "${CEHPOINT_REPUTATION_FEED_PATH:-}"
+      CEHPOINT_SAFE_BROWSING_API_KEY: "${CEHPOINT_SAFE_BROWSING_API_KEY:-}"
+      CEHPOINT_MAX_URL_LENGTH: "${CEHPOINT_MAX_URL_LENGTH:-8192}"
+      CEHPOINT_ALLOW_PRIVATE_IP_URLS: "${CEHPOINT_ALLOW_PRIVATE_IP_URLS:-true}"
+      CEHPOINT_RATE_LIMIT_RPM: "${CEHPOINT_RATE_LIMIT_RPM:-120}"
+      CEHPOINT_FEEDBACK_RATE_LIMIT_RPM: "${CEHPOINT_FEEDBACK_RATE_LIMIT_RPM:-30}"
+      CEHPOINT_CACHE_TTL_SECONDS: "${CEHPOINT_CACHE_TTL_SECONDS:-300}"
+      CEHPOINT_CACHE_MAX_ENTRIES: "${CEHPOINT_CACHE_MAX_ENTRIES:-10000}"
+      CEHPOINT_CORS_ORIGINS: "${CEHPOINT_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}"
+    volumes:
+      - cehpoint_sqlite_data:/app/data
+      - ./models:/app/models:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    networks:
+      - backend_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    networks:
+      - frontend_net
+      - backend_net
+
+volumes:
+  cehpoint_sqlite_data:
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

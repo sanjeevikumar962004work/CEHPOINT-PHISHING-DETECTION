@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEHPOINT · Extension Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-options">
+    <main class="container stack">
+      <header class="brand-row">
+        <img class="brand-icon" src="icons/icon-48.png" alt="CEHPOINT logo" />
+        <div>
+          <p class="brand-title">CEHPOINT</p>
+          <p class="brand-sub">Extension Settings</p>
+        </div>
+      </header>
+
+      <section class="card stack">
+        <div>
+          <h1 class="hero-title" style="margin-top: 0; font-size: 18px">Backend API Configuration</h1>
+          <p class="muted" style="margin: 4px 0 0">
+            Configure the public CEHPOINT FastAPI base URL used by the background service worker.
+            This extension never requests, stores, or transmits an admin API key.
+          </p>
+        </div>
+
+        <form id="options-form" class="stack">
+          <div>
+            <label for="api-url-input" class="field-label">Backend API Base URL</label>
+            <input
+              id="api-url-input"
+              type="url"
+              placeholder="http://127.0.0.1:8000"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <p class="muted small" style="margin: 6px 0 0">
+              Default: <span class="mono" style="color: #e8edf3">http://127.0.0.1:8000</span>.
+              Custom origins request Chromium optional host permission on save.
+            </p>
+          </div>
+
+          <div id="url-warning" class="notice notice-amber hidden" role="status"></div>
+          <div id="save-status" class="notice hidden" role="status"></div>
+
+          <div class="actions">
+            <button id="save-btn" type="submit" class="btn-primary">Save Settings</button>
+            <button id="test-btn" type="button" class="btn-secondary">Test Connection</button>
+            <button id="restore-btn" type="button" class="btn-secondary">Restore Default</button>
+          </div>
+        </form>
+
+        <div id="test-result" class="notice hidden" role="status"></div>
+      </section>
+
+      <section class="card card-compact stack-sm">
+        <p class="section-label" style="margin: 0">Security &amp; Scope Notes</p>
+        <p class="muted small" style="margin: 0">
+          All backend calls run from the MV3 background service worker using public endpoints only
+          (<span class="mono">/health</span>, <span class="mono">POST /api/v1/scan</span>,
+          <span class="mono">POST /api/v1/feedback</span>). Embedded credentials, query strings,
+          fragments, and non-HTTP(S) schemes are rejected.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
