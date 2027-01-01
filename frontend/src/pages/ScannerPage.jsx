@@ -17,12 +17,11 @@ import {
 } from '../components/VerdictBadge.jsx';
 import { formatDateTime } from '../utils/format.js';
 
-export function ScannerPage({ modelStatus = null, onScanCompleted, onInspectLiveResult }) {
+export function ScannerPage({ onScanCompleted, onInspectLiveResult }) {
   const [urlInput, setUrlInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
-  const mlUnavailable = Boolean(modelStatus && !modelStatus.available);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -62,21 +61,6 @@ export function ScannerPage({ modelStatus = null, onScanCompleted, onInspectLive
             with <code className="font-mono text-crisp">client_source: &quot;admin_console&quot;</code>.
             Submitted URLs are never fetched, opened, or DNS-resolved by the backend.
           </p>
-          {mlUnavailable && (
-            <div
-              role="status"
-              className="mt-3 flex items-start gap-2 rounded-lg border border-warning/35 bg-warning/10 px-3.5 py-2.5 text-xs text-warning-soft"
-            >
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-              <p className="leading-relaxed">
-                <strong className="font-semibold">ML detection is offline:</strong> No
-                production-approved ML model is currently deployed. Scans evaluate
-                allowlist/blocklist rules and configured threat intelligence only; unmatched URLs
-                return <code className="font-mono text-crisp">UNVERIFIED</code> /{' '}
-                <code className="font-mono text-crisp">uncertain</code>.
-              </p>
-            </div>
-          )}
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">

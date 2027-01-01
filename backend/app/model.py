@@ -76,12 +76,6 @@ EXPERIMENTAL_MODEL_WARNING: Final[str] = (
     "(100% counterfactual flip rate on harmless /about, /docs, query, and http:// edits). "
     "Do NOT treat these scores as verified phishing protection or proof of safety."
 )
-NO_APPROVED_MODEL_REASON: Final[str] = (
-    "No production-approved ML model is currently deployed. "
-    "Scans evaluate allowlist/blocklist overrides and configured threat intelligence only; "
-    "unmatched URLs return uncertain (not verified safe or phishing). "
-    "Experimental models remain disabled in production until all approval gates pass."
-)
 
 
 def _utc_now_iso() -> str:
@@ -1173,16 +1167,6 @@ def try_load_production_model(
     except (FileNotFoundError, ValueError, OSError, json.JSONDecodeError) as exc:
         if enable_experimental_model and experiments_dir is not None:
             return try_load_experimental_model(experiments_dir, experimental_model_id)
-        if (
-            isinstance(exc, FileNotFoundError)
-            and not (model_dir / MODEL_FILENAME).is_file()
-            and not (model_dir / METADATA_FILENAME).is_file()
-        ):
-            return ProductionModelState(
-                available=False,
-                status="model_unavailable",
-                reason=NO_APPROVED_MODEL_REASON,
-            )
         return ProductionModelState(
             available=False,
             status="model_unavailable",

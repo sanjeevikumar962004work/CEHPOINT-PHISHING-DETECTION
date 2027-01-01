@@ -65,45 +65,6 @@ test('Topbar renders Experimental ML, Model Unavailable, and Model Ready accurat
     );
     assert.match(prodHtml, /Model Ready/);
     assert.equal(prodHtml.includes('Experimental ML'), false);
-
-    // StatusBanner and ScannerPage must communicate offline ML truthfully
-    const { StatusBanner } = await vite.ssrLoadModule('/src/components/StatusBanner.jsx');
-    const { ScannerPage } = await vite.ssrLoadModule('/src/pages/ScannerPage.jsx');
-
-    const bannerHtml = renderToStaticMarkup(
-      React.createElement(StatusBanner, {
-        health: { status: 'ok', admin_auth_enabled: true },
-        modelStatus: {
-          available: false,
-          status: 'model_unavailable',
-          reason: 'No production-approved ML model is currently deployed.',
-        },
-        hasApiKey: true,
-      }),
-    );
-    assert.match(bannerHtml, /ML Detection Unavailable/);
-    assert.match(bannerHtml, /No production-approved ML model is currently deployed/);
-    assert.match(bannerHtml, /UNVERIFIED/);
-    assert.equal(bannerHtml.includes('Model Ready'), false);
-
-    const scannerOfflineHtml = renderToStaticMarkup(
-      React.createElement(ScannerPage, {
-        modelStatus: { available: false, status: 'model_unavailable' },
-        onScanCompleted: () => {},
-        onInspectLiveResult: () => {},
-      }),
-    );
-    assert.match(scannerOfflineHtml, /ML detection is offline/);
-    assert.match(scannerOfflineHtml, /No production-approved ML model is currently deployed/);
-
-    const scannerReadyHtml = renderToStaticMarkup(
-      React.createElement(ScannerPage, {
-        modelStatus: { available: true, status: 'ready', production_ready: true },
-        onScanCompleted: () => {},
-        onInspectLiveResult: () => {},
-      }),
-    );
-    assert.equal(scannerReadyHtml.includes('ML detection is offline'), false);
   } finally {
     await vite.close();
   }

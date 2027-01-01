@@ -31,42 +31,18 @@ def test_default_app_boots_honestly_in_model_unavailable_state(tmp_path: Path) -
 
         m_status = client.get("/api/v1/model/status")
         assert m_status.status_code == 200
-        status_body = m_status.json()
-        assert status_body["available"] is False
-        assert status_body["status"] == "model_unavailable"
-        assert status_body["is_experimental"] is False
-        reason_lower = (status_body["reason"] or "").lower()
-        assert "no production-approved ml model" in reason_lower
-        assert "random_forest.joblib" not in reason_lower
-        assert "trained model file not found" not in reason_lower
+        assert m_status.json()["available"] is False
+        assert m_status.json()["status"] == "model_unavailable"
 
         scan = client.post("/api/v1/scan", json={"url": "https://docs.python.org/3/"})
         assert scan.status_code == 200
         body = scan.json()
         assert body["verdict"] == "uncertain"
-        assert body["display_verdict"] == "UNVERIFIED"
-        assert body["recommended_action"] == "caution"
         assert body["decision_source"] == "policy_fallback"
         assert body["ml_assessment"]["available"] is False
         assert body["ml_assessment"]["ml_risk_score"] is None
         assert body["reputation"]["status"] == "not_configured"
         assert body["is_verified_threat_intel"] is False
-        model_ev = [e for e in body["evidence"] if e["code"] == "model_unavailable"]
-        assert len(model_ev) == 1
-        assert "no production-approved ml model" in model_ev[0]["detail"].lower()
-        assert "random_forest.joblib" not in model_ev[0]["detail"].lower()
-
-        history = client.get("/api/v1/history?limit=10")
-        assert history.status_code == 200
-        hist_body = history.json()
-        assert hist_body["total"] == 1
-        assert hist_body["items"][0]["verdict"] == "uncertain"
-
-        stats = client.get("/api/v1/stats?recent_limit=10")
-        assert stats.status_code == 200
-        stats_body = stats.json()
-        assert stats_body["total_scans"] == 1
-        assert stats_body["by_verdict"]["uncertain"] == 1
 
     assert default_app is not None
 

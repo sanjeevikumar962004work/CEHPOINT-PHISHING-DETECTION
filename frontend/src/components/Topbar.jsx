@@ -81,9 +81,7 @@ export function Topbar({
               title={
                 isExp
                   ? 'Experimental benchmark ML model loaded (production_ready=false)'
-                  : isProdReady
-                    ? modelStatus.status
-                    : modelStatus.reason || 'No production-approved ML model is currently deployed.'
+                  : modelStatus.status
               }
             >
               {isProdReady ? (
