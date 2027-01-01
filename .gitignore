@@ -16,8 +16,9 @@ __pycache__/
 .env.*
 !.env.example
 
-# Datasets (raw and processed — too large for GitHub)
-datasets/
+# Datasets (ignore large raw and processed data; keep prepare_dataset.py and fixtures tracked)
+datasets/raw/
+datasets/processed/
 
 # Trained ML model binary artifacts (preserve model_metadata.json files)
 *.joblib
