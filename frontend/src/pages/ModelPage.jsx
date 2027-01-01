@@ -317,7 +317,11 @@ export function ModelPage({ refreshToken }) {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-base font-semibold text-crisp">
-                        {isExp ? 'Experimental ML Model Active' : 'Live Production Loader'}
+                        {isProdReady
+                          ? 'Live Production Model Active'
+                          : isExp
+                            ? 'Experimental ML Model Active'
+                            : 'No Production ML Model Deployed'}
                       </h2>
                       <span
                         className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${

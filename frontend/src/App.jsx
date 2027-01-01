@@ -171,6 +171,7 @@ export default function App() {
 
           {activePage === 'scanner' && (
             <ScannerPage
+              modelStatus={modelStatus}
               onScanCompleted={handleScanCompleted}
               onInspectLiveResult={handleInspectLiveRecord}
             />

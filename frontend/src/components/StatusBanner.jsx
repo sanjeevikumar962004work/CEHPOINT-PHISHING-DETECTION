@@ -25,12 +25,13 @@ export function StatusBanner({
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
             <p className="leading-relaxed">
-              <span className="font-semibold text-warning-soft">ML Model Unavailable</span>
+              <span className="font-semibold text-warning-soft">ML Detection Unavailable</span>
               {' — '}
-              No approved <code className="font-mono text-crisp">production_ready</code> model
-              is loaded. Live scans evaluate lists and threat intelligence only and fall back to{' '}
-              <code className="font-mono text-crisp">uncertain</code>. Experimental PhiUSIIL
-              models are never used for live inference.
+              No production-approved ML model is currently deployed. Scans check
+              allowlist/blocklist rules and configured threat intelligence only; unmatched URLs
+              return <code className="font-mono text-crisp">UNVERIFIED</code> /{' '}
+              <code className="font-mono text-crisp">uncertain</code> (never treated as safe or
+              phishing by ML).
             </p>
           </div>
           {onNavigateModel && (
